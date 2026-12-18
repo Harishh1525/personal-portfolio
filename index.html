@@ -42,7 +42,7 @@
     </div>
 
     <div class="hero-image">
-        <img src="profile.jpeg" alt="My Profile">
+       <img src="profile.jpeg" alt="My Profile">
     </div>
     
     </section>
@@ -164,7 +164,7 @@
             <div class="progress-bar">
                 <div class="progress javascript"></div>
             </div>
-             <small>Learning · 50%</small>
+           <small>Learning · 50%</small>
         </div>
 
     </div>
@@ -231,7 +231,8 @@
 
     </div>
 </section>
-<section id="contact" class="reveal">
+<section 
+    id="contact" class="reveal">
     <h2>Contact Me</h2>
 
     <div class="contact-container">
@@ -268,6 +269,8 @@
 
         </form>
 
+        <p id="form-message"></p>
+
     </div>
 </section>
 
@@ -283,6 +286,35 @@
 <div class="mouse-glow"></div>
 
 <button id="backToTop">↑</button>
+
+
+<script>
+const contactForm = document.querySelector(".contact-form");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = contactForm.querySelector('[name="name"]').value;
+    const email = contactForm.querySelector('[name="email"]').value;
+    const message = contactForm.querySelector('[name="message"]').value;
+
+    const subject = encodeURIComponent("Portfolio Contact Message");
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage: " + message
+    );
+
+    const gmailURL =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=harizz1140@gmail.com" +
+        "&su=" + subject +
+        "&body=" + body;
+
+    window.open(gmailURL, "_blank");
+});
+</script>
+
 
 </body>
 
@@ -447,7 +479,6 @@ document.addEventListener("mousemove", (e) => {
 
 
 const counters = document.querySelectorAll(".counter");
-
 const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
